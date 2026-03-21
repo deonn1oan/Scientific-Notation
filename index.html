@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Notation Validator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <div class="card" id="mainCard">
+        <!-- Tab Navigation -->
+        <div class="tab-container">
+            <button class="tab-btn active" data-tab="check">Check</button>
+            <button class="tab-btn" data-tab="convert">Convert</button>
+        </div>
+
+        <!-- Check Mode -->
+        <div id="check-mode" class="tab-content active">
+            <h2>Scientific Notation Checker</h2>
+            <p>Format: 3.2e5, 1.0 × 10^9</p>
+            
+            <div class="input-group">
+                <input type="text" id="inputNumber" placeholder="Enter a number..." autocomplete="off">
+                <span class="focus-border"></span>
+            </div>
+            
+            <button id="checkBtn" class="primary-btn">Check Format</button>
+            
+            <div id="result" class="result"></div>
+        </div>
+
+        <!-- Convert Mode -->
+        <div id="convert-mode" class="tab-content">
+            <h2>Convert to Scientific Notation</h2>
+            <p>Enter a regular number to convert</p>
+            
+            <div class="input-group">
+                <input type="text" id="convertInput" placeholder="e.g., 1234.5 or 0.00056" autocomplete="off">
+                <span class="focus-border"></span>
+            </div>
+            
+            <button id="convertBtn" class="primary-btn">Convert</button>
+            
+            <div id="convertResult" class="result">
+                <div class="conversion-output" style="display: none;">
+                    <div class="format-item">
+                        <p class="format-label">E-Notation:</p>
+                        <p id="eNotation" class="format-value"></p>
+                    </div>
+                    <div class="format-item">
+                        <p class="format-label">Mathematical:</p>
+                        <p id="mathNotation" class="format-value"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

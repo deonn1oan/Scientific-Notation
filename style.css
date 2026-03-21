@@ -1,0 +1,285 @@
+/* === RESET & BASIC SETUP === */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    /* Gradien Biru yang lebih elegan dan bergerak (Animated Gradient) */
+    background: linear-gradient(-45deg, #0b1c3d, #1a365d, #2b6cb0, #4299e1);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #333;
+    overflow: hidden; /* Mencegah scroll karena elemen dekorasi */
+    position: relative;
+}
+
+/* Animasi untuk Background */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Dekorasi Latar Belakang (Bola Kaca yang mengambang) */
+.bg-shape {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(66, 153, 225, 0.4), rgba(43, 108, 176, 0.1));
+    filter: blur(40px);
+    z-index: 0;
+    animation: float 10s infinite alternate;
+}
+
+.shape-1 {
+    width: 300px;
+    height: 300px;
+    top: -50px;
+    left: -50px;
+}
+
+.shape-2 {
+    width: 400px;
+    height: 400px;
+    bottom: -100px;
+    right: -50px;
+    animation-delay: -5s;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(30px) scale(1.1); }
+}
+
+/* === CARD LAYOUT (GLASSMORPHISM) === */
+.card {
+    /* Efek Kaca Transparan */
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    z-index: 1; /* Agar di atas bola dekorasi */
+    
+    /* Transisi untuk efek 3D Tilt (diatur di JS) */
+    transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+}
+
+.card:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.card h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #1a365d;
+    transform: translateZ(30px); /* Efek 3D teks melayang */
+}
+
+.card p {
+    font-size: 14px;
+    color: #4a5568;
+    margin-bottom: 30px;
+    transform: translateZ(20px);
+}
+
+/* === TAB NAVIGATION === */
+.tab-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid rgba(26, 54, 93, 0.1);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px 16px;
+    background: none;
+    border: none;
+    color: #4a5568;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s ease;
+    transform: translateZ(20px);
+}
+
+.tab-btn:hover {
+    color: #2b6cb0;
+}
+
+.tab-btn.active {
+    color: #1a365d;
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #2b6cb0, #4299e1);
+}
+
+/* Tab Content */
+.tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* === FORM ELEMENTS === */
+.input-group {
+    position: relative;
+    margin-bottom: 24px;
+    transform: translateZ(30px);
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 14px 15px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    outline: none;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+/* Garis bawah biru interaktif saat mengetik */
+.focus-border {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: #2b6cb0;
+    transition: all 0.4s ease;
+    transform: translateX(-50%);
+}
+
+input[type="text"]:focus {
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1), 0 0 10px rgba(66, 153, 225, 0.2);
+}
+
+input[type="text"]:focus ~ .focus-border {
+    width: 100%;
+}
+
+button {
+    width: 100%;
+    background: linear-gradient(135deg, #2b6cb0, #4299e1);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    transform: translateZ(25px);
+    box-shadow: 0 4px 15px rgba(66, 153, 225, 0.3);
+}
+
+button:hover {
+    transform: translateY(-2px) translateZ(25px);
+    box-shadow: 0 5px 20px rgba(66, 153, 225, 0.4);
+}
+
+button:active {
+    transform: translateY(0) translateZ(25px);
+}
+
+/* === RESULT & ANIMATION === */
+.result {
+    margin-top: 25px;
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateZ(20px) translateY(10px) scale(0.95);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.result.show {
+    opacity: 1;
+    transform: translateZ(20px) translateY(0) scale(1);
+}
+
+.valid {
+    background-color: rgba(72, 187, 120, 0.1);
+    color: #276749;
+    border: 1px solid rgba(72, 187, 120, 0.3);
+}
+
+.invalid {
+    background-color: rgba(245, 101, 101, 0.1);
+    color: #9b2c2c;
+    border: 1px solid rgba(245, 101, 101, 0.3);
+}
+
+.icon {
+    font-size: 20px;
+}
+
+/* Conversion Output Styles */
+.conversion-output {
+    background: linear-gradient(135deg, rgba(43, 108, 176, 0.1), rgba(66, 153, 225, 0.1));
+    border: 2px solid rgba(66, 153, 225, 0.3);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.format-item {
+    margin: 12px 0;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 6px;
+    text-align: left;
+}
+
+.format-label {
+    font-size: 12px;
+    color: #4a5568;
+    margin-bottom: 6px;
+    font-weight: 600;
+    margin: 0 0 6px 0;
+}
+
+.format-value {
+    font-size: 18px;
+    color: #1a365d;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    word-break: break-all;
+    margin: 0;
+}
